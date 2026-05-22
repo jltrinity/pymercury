@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}PyMercury{% endblock %}</title>
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = { darkMode: "class" };
+    </script>
+    <script src="/static/js/theme.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/theme.css">
+  </head>
+  <body class="app-body min-h-screen">
+    <header class="app-header">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <a href="/" class="brand-link text-lg font-semibold tracking-tight">PyMercury</a>
+        <div class="flex items-center gap-2 text-sm">
+          <a href="/articles" class="nav-link">Artículos</a>
+          <a href="/admin/login" class="nav-link">Admin</a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar modo claro u oscuro">
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+            <span data-theme-label>Claro</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="app-footer mt-10">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-sm">
+        <span>{{ footer_text }}</span>
+      </div>
+    </footer>
+  </body>
+</html>

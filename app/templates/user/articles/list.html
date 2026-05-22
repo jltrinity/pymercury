@@ -1,0 +1,33 @@
+{% extends "user/base.html" %}
+{% block title %}Artículos - PyMercury{% endblock %}
+{% block content %}
+  <div class="mb-6 flex items-end justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Artículos</h1>
+      <p class="muted-text mt-1 text-sm">Tabla pública con los contenidos publicados.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table text-left text-sm">
+      <thead>
+        <tr>
+          <th class="font-medium">Título</th>
+          <th class="font-medium">Resumen</th>
+          <th class="font-medium">Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for article in articles %}
+          <tr>
+            <td class="font-medium"><a class="accent-link" href="/articles/{{ article.slug }}">{{ article.title }}</a></td>
+            <td class="muted-text">{{ article.summary }}</td>
+            <td class="muted-text">{{ article.created_at.strftime("%d/%m/%Y") }}</td>
+          </tr>
+        {% else %}
+          <tr><td class="muted-text py-6" colspan="3">Sin artículos publicados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

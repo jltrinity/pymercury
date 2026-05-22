@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% block title %}Artículos - Admin{% endblock %}
+{% block content %}
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Artículos</h1>
+      <p class="muted-text mt-1 text-sm">CRUD principal para contenidos con texto e imágenes.</p>
+    </div>
+    <a href="/admin/articles/new" class="primary-button">Nuevo artículo</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table text-left text-sm">
+      <thead>
+        <tr>
+          <th class="font-medium">Título</th>
+          <th class="font-medium">Slug</th>
+          <th class="font-medium">Estado</th>
+          <th class="font-medium">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for article in articles %}
+          <tr>
+            <td class="font-medium">{{ article.title }}</td>
+            <td class="muted-text">{{ article.slug }}</td>
+            <td>
+              {% if article.published %}
+                <span class="status-pill is-live">Publicado</span>
+              {% else %}
+                <span class="status-pill is-draft">Borrador</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="flex flex-wrap items-center gap-2">
+                {% if article.published %}
+                  <a class="secondary-button min-h-8 px-3 py-1" href="/articles/{{ article.slug }}">Ver</a>
+                {% endif %}
+                <a class="secondary-button min-h-8 px-3 py-1" href="/admin/articles/{{ article.id }}/edit">Editar</a>
+                <form action="/admin/articles/{{ article.id }}/delete" method="post">
+                  <button class="danger-button min-h-8 px-3 py-1" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td class="muted-text py-6" colspan="4">Todavía no hay artículos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

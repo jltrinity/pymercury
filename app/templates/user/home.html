@@ -1,0 +1,35 @@
+{% extends "user/base.html" %}
+{% block title %}Inicio - PyMercury{% endblock %}
+{% block content %}
+  <section class="grid gap-8 lg:grid-cols-[1fr_360px]">
+    <div>
+      <p class="page-kicker text-sm font-semibold uppercase">Contenido</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight">Artículos publicados</h1>
+      <p class="muted-text mt-3 max-w-2xl">Contenido gestionado desde el panel de administración.</p>
+    </div>
+    <div class="surface-card">
+      <h2 class="page-kicker text-sm font-semibold uppercase">Enlaces</h2>
+      <div class="mt-4 grid gap-2 text-sm">
+        <a class="secondary-button justify-start" href="/articles">Ver tabla de artículos</a>
+        <a class="secondary-button justify-start" href="/admin/login">Entrar al panel admin</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {% for article in articles %}
+      <article class="article-card surface-card overflow-hidden p-0">
+        {% if article.image_path %}
+          <img src="{{ article.image_path }}" alt="" class="h-44 w-full object-cover">
+        {% endif %}
+        <div class="p-5">
+          <h2 class="text-lg font-semibold"><a href="/articles/{{ article.slug }}">{{ article.title }}</a></h2>
+          <p class="muted-text mt-2 text-sm">{{ article.summary }}</p>
+          <a href="/articles/{{ article.slug }}" class="accent-link mt-4 inline-flex text-sm">Leer artículo</a>
+        </div>
+      </article>
+    {% else %}
+      <p class="muted-text">Todavía no hay artículos publicados.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

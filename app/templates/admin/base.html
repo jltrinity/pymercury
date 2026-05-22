@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin - PyMercury{% endblock %}</title>
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = { darkMode: "class" };
+    </script>
+    <script src="/static/js/theme.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/theme.css">
+  </head>
+  <body class="app-body min-h-screen">
+    <div class="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
+      <aside class="admin-sidebar">
+        <div class="flex items-center justify-between px-4 py-4 lg:block">
+          <a href="/admin" class="brand-link text-lg font-semibold tracking-tight">PyMercury Admin</a>
+          <form class="lg:mt-8" action="/admin/logout" method="post">
+            <button class="secondary-button min-h-9 px-3 py-1.5 text-sm" type="submit">Salir</button>
+          </form>
+        </div>
+        <nav class="flex gap-2 px-4 pb-4 text-sm lg:block lg:space-y-1">
+          <a class="nav-link w-full" href="/admin">Panel</a>
+          <a class="nav-link w-full" href="/admin/articles">Artículos</a>
+          <a class="nav-link w-full" href="/">Ver web</a>
+          <button class="theme-toggle mt-0 lg:mt-4" type="button" data-theme-toggle aria-label="Cambiar modo claro u oscuro">
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+            <span data-theme-label>Claro</span>
+          </button>
+        </nav>
+      </aside>
+      <div class="flex min-h-screen flex-col">
+        <main class="flex-1 px-4 py-6 lg:px-8">
+          {% block content %}{% endblock %}
+        </main>
+        <footer class="app-footer">
+          <div class="px-4 py-5 text-sm lg:px-8">
+            <span>{{ footer_text }}</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

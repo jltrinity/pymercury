@@ -1,0 +1,13 @@
+from typing import Annotated
+
+from fastapi import Depends
+from sqlalchemy.orm import Session
+
+from app.application.articles.use_cases import ArticleService
+from app.infrastructure.articles.sqlalchemy_repository import SqlAlchemyArticleRepository
+from app.infrastructure.db.session import get_session
+
+
+def get_article_service(session: Annotated[Session, Depends(get_session)]) -> ArticleService:
+    return ArticleService(SqlAlchemyArticleRepository(session))
+

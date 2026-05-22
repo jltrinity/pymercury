@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if article %}Editar{% else %}Nuevo{% endif %} artículo - Admin{% endblock %}
+{% block content %}
+  <div class="mb-6">
+    <a href="/admin/articles" class="accent-link text-sm">Volver</a>
+    <h1 class="mt-3 text-2xl font-semibold tracking-tight">{% if article %}Editar artículo{% else %}Nuevo artículo{% endif %}</h1>
+  </div>
+
+  <form action="{{ action }}" method="post" enctype="multipart/form-data" class="grid max-w-4xl gap-6">
+    <section class="surface-card">
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label class="block text-sm font-medium" for="title">Título</label>
+          <input id="title" name="title" value="{{ article.title if article else '' }}" class="field mt-2 w-full px-3 py-2" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium" for="slug">Slug</label>
+          <input id="slug" name="slug" value="{{ article.slug if article else '' }}" class="field mt-2 w-full px-3 py-2" placeholder="se-genera-si-lo-dejas-vacio">
+        </div>
+      </div>
+      <div class="mt-5">
+        <label class="block text-sm font-medium" for="summary">Resumen</label>
+        <textarea id="summary" name="summary" rows="3" class="field mt-2 w-full px-3 py-2">{{ article.summary if article else '' }}</textarea>
+      </div>
+      <div class="mt-5">
+        <label class="block text-sm font-medium" for="body">Texto</label>
+        <textarea id="body" name="body" rows="12" class="field mt-2 w-full px-3 py-2">{{ article.body if article else '' }}</textarea>
+      </div>
+    </section>
+
+    <section class="surface-card">
+      <div class="grid gap-5 md:grid-cols-[1fr_220px]">
+        <div>
+          <label class="block text-sm font-medium" for="image">Imagen</label>
+          <input id="image" name="image" type="file" accept="image/*" class="field mt-2 w-full px-3 py-2">
+          {% if article and article.image_path %}
+            <p class="muted-text mt-2 text-sm">Si subes una imagen nueva, sustituirá a la actual.</p>
+          {% endif %}
+        </div>
+        {% if article and article.image_path %}
+          <img src="{{ article.image_path }}" alt="" class="h-32 w-full rounded-md object-cover">
+        {% endif %}
+      </div>
+      <label class="mt-5 flex items-center gap-3 text-sm font-medium">
+        <input type="checkbox" name="published" value="true" class="h-4 w-4 rounded border-zinc-300" {% if article and article.published %}checked{% endif %}>
+        Publicado
+      </label>
+    </section>
+
+    <div class="flex flex-wrap gap-3">
+      <button class="primary-button" type="submit">Guardar</button>
+      <a href="/admin/articles" class="secondary-button">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
