@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from datetime import UTC, datetime
 
 from sqlalchemy import create_engine
@@ -7,6 +9,7 @@ from app.application.articles.use_cases import ArticleService, slugify
 from app.domain.articles.entities import Article
 from app.infrastructure.articles.sqlalchemy_repository import SqlAlchemyArticleRepository
 from app.infrastructure.db.session import Base
+from app.infrastructure.tags.sqlalchemy_repository import SqlAlchemyTagRepository
 
 
 class InMemoryArticleRepository:
@@ -33,6 +36,7 @@ class InMemoryArticleRepository:
         body: str,
         image_path: str | None,
         published: bool,
+        tag_ids: list[int] | None = None,
     ) -> Article:
         now = datetime.now(UTC)
         article = Article(
@@ -43,6 +47,7 @@ class InMemoryArticleRepository:
             body=body,
             image_path=image_path,
             published=published,
+            tags=[],
             created_at=now,
             updated_at=now,
         )
@@ -59,6 +64,7 @@ class InMemoryArticleRepository:
         body: str,
         image_path: str | None,
         published: bool,
+        tag_ids: list[int] | None = None,
     ) -> Article | None:
         article = self.get(article_id)
         if article is None:
@@ -101,7 +107,9 @@ def test_sqlalchemy_repository_persists_articles_in_sqlite(tmp_path) -> None:
 
     session = Session()
     try:
+        tag_repository = SqlAlchemyTagRepository(session)
         repository = SqlAlchemyArticleRepository(session)
+        tag = tag_repository.create("Python", "python")
         article = repository.create(
             title="Articulo SQL",
             slug="articulo-sql",
@@ -109,9 +117,11 @@ def test_sqlalchemy_repository_persists_articles_in_sqlite(tmp_path) -> None:
             body="Cuerpo",
             image_path="/static/uploads/test.jpg",
             published=True,
+            tag_ids=[tag.id],
         )
 
         assert article.id is not None
+        assert article.tags == [tag]
         assert repository.get_by_slug("articulo-sql").title == "Articulo SQL"
         assert repository.list(include_unpublished=False)[0].published is True
 
@@ -123,13 +133,40 @@ def test_sqlalchemy_repository_persists_articles_in_sqlite(tmp_path) -> None:
             body="Nuevo cuerpo",
             image_path=None,
             published=False,
+            tag_ids=[],
         )
 
         assert updated.title == "Articulo actualizado"
+        assert updated.tags == []
         assert repository.list(include_unpublished=False) == []
         assert repository.list(include_unpublished=True)[0].slug == "articulo-actualizado"
 
         repository.delete(article.id)
         assert repository.get(article.id) is None
+    finally:
+        session.close()
+
+
+def test_sqlalchemy_tag_repository_persists_tags_in_sqlite(tmp_path) -> None:
+    engine = create_engine(f"sqlite:///{tmp_path / 'tags.db'}")
+    Base.metadata.create_all(bind=engine)
+    Session = sessionmaker(bind=engine)
+
+    session = Session()
+    try:
+        repository = SqlAlchemyTagRepository(session)
+        tag = repository.create("FastAPI", "fastapi")
+
+        assert tag.id is not None
+        assert repository.get_by_slug("fastapi").name == "FastAPI"
+        assert repository.list() == [tag]
+
+        updated = repository.update(tag.id, "FastAPI avanzado", "fastapi-avanzado")
+
+        assert updated.name == "FastAPI avanzado"
+        assert repository.get(tag.id).slug == "fastapi-avanzado"
+
+        repository.delete(tag.id)
+        assert repository.get(tag.id) is None
     finally:
         session.close()

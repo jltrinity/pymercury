@@ -25,6 +25,13 @@
         <div class="p-5">
           <h2 class="text-lg font-semibold"><a href="/articles/{{ article.slug }}">{{ article.title }}</a></h2>
           <p class="muted-text mt-2 text-sm">{{ article.summary }}</p>
+          {% if article.tags %}
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {% for tag in article.tags %}
+                <span class="status-pill is-draft">{{ tag.name }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
           <a href="/articles/{{ article.slug }}" class="accent-link mt-4 inline-flex text-sm">Leer artículo</a>
         </div>
       </article>

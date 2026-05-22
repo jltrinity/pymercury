@@ -75,6 +75,13 @@ make dev
 - `app/templates/admin`: admin panel layout and views.
 - `app/static/uploads`: images uploaded by administrators.
 
+## Admin Content
+
+The admin panel includes CRUD screens for:
+
+- articles, including text, image, publication status, and assigned tags;
+- tags, which can be assigned to one or more articles.
+
 ## Dependencies
 
 Edit `requirements.in` and run:
@@ -96,6 +103,6 @@ make test
 The tests cover:
 
 - slug generation and article use cases;
-- persistence with the SQLAlchemy repository on SQLite;
+- persistence with the SQLAlchemy repositories on SQLite;
 - loading the base public and admin templates;
 - basic admin panel security validation.

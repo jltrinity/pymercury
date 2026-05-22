@@ -17,6 +17,8 @@ def test_user_and_admin_templates_load() -> None:
         "admin/dashboard.html",
         "admin/articles/list.html",
         "admin/articles/form.html",
+        "admin/tags/list.html",
+        "admin/tags/form.html",
     ]
 
     for template_name in template_names:

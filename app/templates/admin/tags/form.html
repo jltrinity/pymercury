@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if tag %}Editar{% else %}Nuevo{% endif %} tag - Admin{% endblock %}
+{% block content %}
+  <div class="mb-6">
+    <a href="/admin/tags" class="accent-link text-sm">Volver</a>
+    <h1 class="mt-3 text-2xl font-semibold tracking-tight">{% if tag %}Editar tag{% else %}Nuevo tag{% endif %}</h1>
+  </div>
+
+  <form action="{{ action }}" method="post" class="grid max-w-2xl gap-6">
+    <section class="surface-card">
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label class="block text-sm font-medium" for="name">Nombre</label>
+          <input id="name" name="name" value="{{ tag.name if tag else '' }}" class="field mt-2 w-full px-3 py-2" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium" for="slug">Slug</label>
+          <input id="slug" name="slug" value="{{ tag.slug if tag else '' }}" class="field mt-2 w-full px-3 py-2" placeholder="se-genera-si-lo-dejas-vacio">
+        </div>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap gap-3">
+      <button class="primary-button" type="submit">Guardar</button>
+      <a href="/admin/tags" class="secondary-button">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
+

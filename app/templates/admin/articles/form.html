@@ -47,6 +47,26 @@
       </label>
     </section>
 
+    <section class="surface-card">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold">Tags</h2>
+          <p class="muted-text mt-1 text-sm">Asigna uno o varios tags a este artículo.</p>
+        </div>
+        <a href="/admin/tags/new" class="secondary-button min-h-8 px-3 py-1 text-sm">Nuevo tag</a>
+      </div>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {% for tag in tags %}
+          <label class="secondary-button justify-start gap-2">
+            <input type="checkbox" name="tag_ids" value="{{ tag.id }}" class="h-4 w-4 rounded border-zinc-300" {% if tag.id in selected_tag_ids %}checked{% endif %}>
+            {{ tag.name }}
+          </label>
+        {% else %}
+          <p class="muted-text text-sm">Todavía no hay tags creados.</p>
+        {% endfor %}
+      </div>
+    </section>
+
     <div class="flex flex-wrap gap-3">
       <button class="primary-button" type="submit">Guardar</button>
       <a href="/admin/articles" class="secondary-button">Cancelar</a>

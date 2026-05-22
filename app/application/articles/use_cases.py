@@ -38,9 +38,10 @@ class ArticleService:
         body: str,
         image_path: str | None,
         published: bool,
+        tag_ids: list[int] | None = None,
     ) -> Article:
         clean_slug = slugify(slug or title)
-        return self.repository.create(title, clean_slug, summary, body, image_path, published)
+        return self.repository.create(title, clean_slug, summary, body, image_path, published, tag_ids)
 
     def update_article(
         self,
@@ -51,12 +52,12 @@ class ArticleService:
         body: str,
         image_path: str | None,
         published: bool,
+        tag_ids: list[int] | None = None,
     ) -> Article | None:
         clean_slug = slugify(slug or title)
         return self.repository.update(
-            article_id, title, clean_slug, summary, body, image_path, published
+            article_id, title, clean_slug, summary, body, image_path, published, tag_ids
         )
 
     def delete_article(self, article_id: int) -> None:
         self.repository.delete(article_id)
-

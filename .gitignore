@@ -1,0 +1,30 @@
+# Python bytecode and caches
+__pycache__/
+*/__pycache__/
+*$py.class
+
+# Python local environments and tool caches
+.venv/
+.venv/**
+.cache/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+__pypackages__/
+
+# Python coverage and build artifacts
+.agents
+.codex
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+data/*.db
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+.env

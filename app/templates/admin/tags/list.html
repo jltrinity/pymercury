@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block title %}Tags - Admin{% endblock %}
+{% block content %}
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Tags</h1>
+      <p class="muted-text mt-1 text-sm">Gestiona las etiquetas que se pueden asignar a los artículos.</p>
+    </div>
+    <a href="/admin/tags/new" class="primary-button">Nuevo tag</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table text-left text-sm">
+      <thead>
+        <tr>
+          <th class="font-medium">Nombre</th>
+          <th class="font-medium">Slug</th>
+          <th class="font-medium">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tag in tags %}
+          <tr>
+            <td class="font-medium">{{ tag.name }}</td>
+            <td class="muted-text">{{ tag.slug }}</td>
+            <td>
+              <div class="flex flex-wrap items-center gap-2">
+                <a class="secondary-button min-h-8 px-3 py-1" href="/admin/tags/{{ tag.id }}/edit">Editar</a>
+                <form action="/admin/tags/{{ tag.id }}/delete" method="post">
+                  <button class="danger-button min-h-8 px-3 py-1" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td class="muted-text py-6" colspan="3">Todavía no hay tags.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

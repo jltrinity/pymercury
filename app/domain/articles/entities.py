@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from datetime import datetime
 
+from app.domain.tags.entities import Tag
+
 
 @dataclass(slots=True)
 class Article:
@@ -11,6 +13,6 @@ class Article:
     body: str
     image_path: str | None
     published: bool
+    tags: list[Tag]
     created_at: datetime
     updated_at: datetime
-

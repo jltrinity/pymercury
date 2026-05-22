@@ -5,6 +5,13 @@
     <a href="/articles" class="accent-link text-sm">Volver a artículos</a>
     <h1 class="mt-4 text-3xl font-semibold tracking-tight">{{ article.title }}</h1>
     <p class="muted-text mt-3">{{ article.summary }}</p>
+    {% if article.tags %}
+      <div class="mt-5 flex flex-wrap gap-2">
+        {% for tag in article.tags %}
+          <span class="status-pill is-draft">{{ tag.name }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
     {% if article.image_path %}
       <img src="{{ article.image_path }}" alt="" class="mt-6 max-h-[460px] w-full rounded-lg object-cover">
     {% endif %}

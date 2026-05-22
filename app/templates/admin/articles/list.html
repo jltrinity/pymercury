@@ -15,6 +15,7 @@
         <tr>
           <th class="font-medium">Título</th>
           <th class="font-medium">Slug</th>
+          <th class="font-medium">Tags</th>
           <th class="font-medium">Estado</th>
           <th class="font-medium">Acciones</th>
         </tr>
@@ -24,6 +25,15 @@
           <tr>
             <td class="font-medium">{{ article.title }}</td>
             <td class="muted-text">{{ article.slug }}</td>
+            <td>
+              <div class="flex flex-wrap gap-1.5">
+                {% for tag in article.tags %}
+                  <span class="status-pill is-draft">{{ tag.name }}</span>
+                {% else %}
+                  <span class="muted-text">-</span>
+                {% endfor %}
+              </div>
+            </td>
             <td>
               {% if article.published %}
                 <span class="status-pill is-live">Publicado</span>
@@ -44,7 +54,7 @@
             </td>
           </tr>
         {% else %}
-          <tr><td class="muted-text py-6" colspan="4">Todavía no hay artículos.</td></tr>
+          <tr><td class="muted-text py-6" colspan="5">Todavía no hay artículos.</td></tr>
         {% endfor %}
       </tbody>
     </table>

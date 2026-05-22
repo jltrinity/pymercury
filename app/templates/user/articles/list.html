@@ -14,6 +14,7 @@
         <tr>
           <th class="font-medium">Título</th>
           <th class="font-medium">Resumen</th>
+          <th class="font-medium">Tags</th>
           <th class="font-medium">Fecha</th>
         </tr>
       </thead>
@@ -22,10 +23,19 @@
           <tr>
             <td class="font-medium"><a class="accent-link" href="/articles/{{ article.slug }}">{{ article.title }}</a></td>
             <td class="muted-text">{{ article.summary }}</td>
+            <td>
+              <div class="flex flex-wrap gap-1.5">
+                {% for tag in article.tags %}
+                  <span class="status-pill is-draft">{{ tag.name }}</span>
+                {% else %}
+                  <span class="muted-text">-</span>
+                {% endfor %}
+              </div>
+            </td>
             <td class="muted-text">{{ article.created_at.strftime("%d/%m/%Y") }}</td>
           </tr>
         {% else %}
-          <tr><td class="muted-text py-6" colspan="3">Sin artículos publicados.</td></tr>
+          <tr><td class="muted-text py-6" colspan="4">Sin artículos publicados.</td></tr>
         {% endfor %}
       </tbody>
     </table>
