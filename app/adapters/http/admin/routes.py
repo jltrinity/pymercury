@@ -7,6 +7,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app.adapters.http.dependencies import get_article_service, get_tag_service
 from app.adapters.http.templates import templates
+from app.shared.logging import get_logger
 from app.application.articles.use_cases import ArticleService
 from app.application.tags.use_cases import TagService
 from app.shared.config import settings
@@ -18,6 +19,8 @@ from app.shared.security import (
 )
 
 router = APIRouter(prefix="/admin", tags=["admin"])
+
+logger = get_logger(__name__)
 
 
 def require_admin(request: Request) -> dict:
@@ -42,6 +45,7 @@ async def _save_upload(upload: UploadFile | None) -> str | None:
     destination = settings.upload_dir / filename
     content = await upload.read()
     destination.write_bytes(content)
+    logger.info("Saved upload to %s", destination)
     return f"/static/uploads/{filename}"
 
 
@@ -59,6 +63,7 @@ def login_submit(
     password: Annotated[str, Form()],
 ) -> HTMLResponse:
     if not admin_credentials_are_valid(username, password):
+        logger.warning("Failed admin login attempt for username=%s", username)
         return templates.TemplateResponse(
             request,
             "admin/login.html",
@@ -67,6 +72,7 @@ def login_submit(
         )
     response = _redirect("/admin")
     login_admin(response, username)
+    logger.info("Admin logged in: %s", username)
     return response
 
 
@@ -140,7 +146,8 @@ async def article_create(
     image: Annotated[UploadFile | None, File()] = None,
 ) -> RedirectResponse:
     image_path = await _save_upload(image)
-    service.create_article(title, slug, summary, body, image_path, published, tag_ids or [])
+    article = service.create_article(title, slug, summary, body, image_path, published, tag_ids or [])
+    logger.info("Article created from admin user id=%s", article.id)
     return _redirect("/admin/articles")
 
 
@@ -188,6 +195,7 @@ async def article_update(
     )
     if article is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+    logger.info("Article updated from admin user id=%s", article.id)
     return _redirect("/admin/articles")
 
 
@@ -198,6 +206,7 @@ def article_delete(
     admin: Annotated[dict, Depends(require_admin)],
 ) -> RedirectResponse:
     service.delete_article(article_id)
+    logger.info("Article deleted from admin user id=%s", article_id)
     return _redirect("/admin/articles")
 
 

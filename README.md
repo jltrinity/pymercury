@@ -1,4 +1,4 @@
-# PyMercury v2
+# PyMercury
 
 Web framework skeleton in Python with FastAPI, SQLAlchemy, Jinja, Tailwind, and hexagonal architecture.
 
@@ -32,6 +32,8 @@ The `.env_example` file contains all configurable project variables. You can use
 cp .env_example .env
 ```
 
+The application automatically loads `.env` from the project root when it starts, so you do not need to source it manually before running the app.
+
 The app reads these variables from the environment:
 
 - `APP_NAME`: visible application name.
@@ -64,6 +66,22 @@ set -a
 set +a
 make dev
 ```
+
+## Database
+
+The application uses SQLAlchemy as the ORM. By default the project uses SQLite with a database file at `data/app.db`. The default connection URL is `sqlite:///data/app.db` and can be changed using the `DATABASE_URL` environment variable.
+
+The database engine is configured in `app/infrastructure/db/session.py`. In local runs the database and tables are created automatically via `Base.metadata.create_all()` when the application initializes (this skeleton does not include migrations).
+
+If you want to use PostgreSQL or another database in production, set `DATABASE_URL` with the appropriate URL, for example:
+
+```bash
+DATABASE_URL=postgresql+psycopg2://user:password@host:5432/dbname
+```
+
+In that case, install the required DB driver (for example `psycopg2-binary`) in your environment and export the variable before starting the application.
+
+Note: the `data/` directory (where the default SQLite DB lives) and `app/static/uploads` are created automatically if they do not exist.
 
 ## Structure
 

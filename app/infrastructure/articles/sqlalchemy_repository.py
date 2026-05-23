@@ -2,10 +2,13 @@ from __future__ import annotations
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
+from app.shared.logging import get_logger
 
 from app.domain.articles.entities import Article
 from app.infrastructure.db.models import ArticleModel, TagModel
 from app.infrastructure.tags.sqlalchemy_repository import tag_to_entity
+
+logger = get_logger(__name__)
 
 
 def to_entity(model: ArticleModel) -> Article:
@@ -35,7 +38,9 @@ class SqlAlchemyArticleRepository:
         )
         if not include_unpublished:
             statement = statement.where(ArticleModel.published.is_(True))
-        return [to_entity(model) for model in self.session.scalars(statement).all()]
+        models = list(self.session.scalars(statement).all())
+        logger.debug("Fetched %d articles (include_unpublished=%s)", len(models), include_unpublished)
+        return [to_entity(model) for model in models]
 
     def get(self, article_id: int) -> Article | None:
         model = self.session.scalar(
@@ -43,7 +48,11 @@ class SqlAlchemyArticleRepository:
             .options(selectinload(ArticleModel.tags))
             .where(ArticleModel.id == article_id)
         )
-        return to_entity(model) if model else None
+        if model:
+            logger.debug("Found article id=%s", article_id)
+            return to_entity(model)
+        logger.debug("Article id=%s not found", article_id)
+        return None
 
     def get_by_slug(self, slug: str) -> Article | None:
         model = self.session.scalar(
@@ -51,7 +60,11 @@ class SqlAlchemyArticleRepository:
             .options(selectinload(ArticleModel.tags))
             .where(ArticleModel.slug == slug)
         )
-        return to_entity(model) if model else None
+        if model:
+            logger.debug("Found article slug=%s", slug)
+            return to_entity(model)
+        logger.debug("Article slug=%s not found", slug)
+        return None
 
     def _get_tags(self, tag_ids: list[int] | None) -> list[TagModel]:
         if not tag_ids:
@@ -82,6 +95,7 @@ class SqlAlchemyArticleRepository:
         self.session.commit()
         self.session.refresh(model)
         self.session.refresh(model, attribute_names=["tags"])
+        logger.info("Created article id=%s slug=%s", model.id, model.slug)
         return to_entity(model)
 
     def update(
@@ -101,6 +115,7 @@ class SqlAlchemyArticleRepository:
             .where(ArticleModel.id == article_id)
         )
         if not model:
+            logger.warning("Update requested for missing article id=%s", article_id)
             return None
         model.title = title
         model.slug = slug
@@ -114,6 +129,7 @@ class SqlAlchemyArticleRepository:
         self.session.commit()
         self.session.refresh(model)
         self.session.refresh(model, attribute_names=["tags"])
+        logger.info("Updated article id=%s", model.id)
         return to_entity(model)
 
     def delete(self, article_id: int) -> None:
@@ -121,3 +137,4 @@ class SqlAlchemyArticleRepository:
         if model:
             self.session.delete(model)
             self.session.commit()
+            logger.info("Deleted article id=%s", article_id)

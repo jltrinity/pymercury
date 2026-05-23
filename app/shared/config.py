@@ -2,6 +2,13 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+DOTENV_PATH = BASE_DIR / ".env"
+if DOTENV_PATH.exists():
+    load_dotenv(DOTENV_PATH)
+
 
 class Settings:
     def __init__(self) -> None:
@@ -15,6 +22,7 @@ class Settings:
         )
         self.upload_dir = Path(os.getenv("UPLOAD_DIR", "app/static/uploads"))
         self.footer_text = os.getenv("FOOTER_TEXT", "PyMercury - Python web framework")
+        self.log_level = os.getenv("LOG_LEVEL", "INFO")
 
 
 @lru_cache
